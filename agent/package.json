@@ -1,0 +1,14 @@
+{
+  "name": "relate-by-neo4j-devpost",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "tsx src/demo.ts"
+  },
+  "dependencies": {
+    "neo4j-driver": "^6.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2"
+  }
+}
