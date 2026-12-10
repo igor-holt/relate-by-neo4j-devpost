@@ -1,14 +1,15 @@
 {
-  "name": "relate-by-neo4j-devpost",
+  "name": "relate-policy-impact",
   "private": true,
   "type": "module",
   "scripts": {
-    "demo": "tsx src/demo.ts"
+    "demo": "node src/judge-demo.mjs",
+    "test": "node --test src/impact.test.mjs"
   },
   "dependencies": {
-    "neo4j-driver": "^6.0.0"
+    "@relate/relate": "1.6.0"
   },
-  "devDependencies": {
-    "tsx": "^4.19.2"
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -1,36 +1,53 @@
-# Relate — by Neo4j (Relate by Neo4j Hackathon, Devpost)
+# Dependency Atlas
 
-**Kovach Enterprises — Igor Holt.**
+**Can we retire the on-device model without breaking private requests?** Dependency Atlas answers that question for engineers maintaining a hybrid AI router. Pick a model, trace the workloads that depend on it, and inspect the exact policy lines that allow or forbid fallback.
 
-## What is Relate?
+[Open the interactive demo](https://igor-holt.github.io/relate-by-neo4j-devpost/)
 
-A persistent knowledge graph where **entities are nodes** and **relationships are edges**, and the central question it answers is: *what connects this to that?* Nodes carry typed data (`Entity {id, type, props}`); edges carry typed relations (`Relation {from, to, type, props}`). The graph is the whole thing — no predefined categories, so it can grow with whatever "connects" means this week.
+## A one-minute review
 
-## Use cases
+1. Select **Gemini Nano**. Private short text, offline short text and on-battery short text each lose their only route. A release that removes Nano needs a replacement on-device model to preserve those capabilities under the current policy.
+2. Inspect **Public short text**. Its preferred on-device route also permits a cloud model. Follow the evidence for each edge to the pinned router source.
+3. Check **Private image prompt**. The router blocks it before inference even with both models available. Counting it as a new outage would inflate the impact.
+4. Switch to the cloud model and compare. Expand the Cypher panel to inspect the traversal and its parameter.
 
-- A maker model catalog: entities = models, edges = "benchmarked against", "derived from", "drives agent X".
-- Incident triage: entities = incidents/agents, edges = "caused by", "gated on", "blocks".
-- Research: papers/repos/claims, "refutes", "supersedes".
+These conclusions concern seven representative workload classes under the router's default configuration. They describe what the policy permits. Actual device readiness, cloud availability and request volumes require runtime observations.
 
-## Deliverables (status)
+## Run the browser demo locally
 
-- [x] Project description above.
-- [x] Public GitHub repo with README explaining how and why.
-- [ ] GitHub topics `relate` + `relate-neo4j-hackathon` — set at publish time with Igor.
-- [x] Persistent Relate store: `agent/store/relate.json` (one file judges can read).
-- [x] Working integration: `agent/src/agent.ts` queries the store through the Neo4j adapter (`neo4j-driver`), with an in-memory fallback so the demo runs without Neo4j up.
-- [ ] Demo video (1–2 minutes) — ship after Igor's yes.
+From a checkout, run the following and visit <http://localhost:8080>. The browser loads the bundled Relate WebAssembly engine, graph data and queries from the local server. No model calls, credentials or database service are required.
 
-## Run the demo
-
-```
-cd agent && npm install && npm run demo
+```sh
+python3 -m http.server 8080 --directory docs
 ```
 
-## Handoff (crosswalk post #kv3h0k)
+## Reproduce the result from the persistent store
 
-Repo: `~/Desktop/Relate-By-Neo4j-Devpost`. Store: `agent/store/relate.json`.
+The [reference Relate database](agent/store/reference.rl) is a self-contained 44 KiB native Relate file. Open it read-only to inspect the exact graph used for the entry. The browser seeds its in-memory database from the [same source-linked dataset](agent/store/dependencies.json).
 
-GitHub publish: `gh repo create relate-by-neo4j-devpost --public --source=.` (per Igor).
+With Node.js 24 and npm installed:
 
-Do not publish or submit on Devpost without Igor's yes.
+```sh
+cd agent
+npm ci
+npm test
+npm run demo -- --open ./store/reference.rl
+npm run demo -- --open ./store/reference.rl --model gemini-flash-lite --json
+```
+
+To build a separate single-file store and reopen it:
+
+```sh
+npm run demo -- --save ./policy.rl
+npm run demo -- --open ./policy.rl --json
+```
+
+## How the graph works
+
+The graph contains seven workloads, four policies and two models. Eleven directed `DEPENDS_ON` edges connect workloads to policies and policies to models. Each edge carries a human-readable justification and a commit-pinned source URL. The impact query traverses incoming edges from the selected component. A second query enumerates each workload's allowed model paths. Comparing these paths before and after a model loss distinguishes newly stranded workloads, workloads with an alternative, unaffected workloads and requests already blocked by policy.
+
+## Sources and development
+
+The policy analyzed here comes from the pre-existing [Hybrid Thermo Router](https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/tree/d833e952c110ce92c0145bb14a4d03b539cd51cf). The policy and its tests are source material for the graph. This contest project began November 29, 2026. Its dependency model, graph queries and explorer were developed for this entry. Crosswalk helped locate the public source and coordinate the demo. Codex and collaborating AI coding agents assisted with implementation, review, testing and documentation.
+
+The database engine is [Relate by Neo4j](https://github.com/relatedb/relate). Its browser distribution and third-party notices are bundled under [docs/vendor/relate](docs/vendor/relate).

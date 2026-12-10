@@ -1,0 +1,4 @@
+Unmodified runtime files from @relate/relate-wasm version 1.6.0.
+Package: https://www.npmjs.com/package/@relate/relate-wasm/v/1.6.0
+Source: https://github.com/relatedb/relate
+See LICENSE and THIRDPARTY-NOTICES.md for redistribution terms.

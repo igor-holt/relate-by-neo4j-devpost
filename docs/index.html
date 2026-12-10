@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><meta name="theme-color" content="#161c19"><title>Dependency Atlas</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="bar"><div class="bar-inner"><a class="brand" href="./"><i aria-hidden="true">⌘</i> Dependency Atlas</a><a href="https://github.com/igor-holt/relate-by-neo4j-devpost" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
+<main>
+<section class="intro"><div><p class="kicker">HYBRID THERMO ROUTER</p><h1>What if a model goes offline?</h1><p class="sub">Test a model outage against the router’s published policy. See which workloads lose a route, which retain a fallback, and why.</p></div><div class="engine" role="status" id="status">Loading Relate…</div></section>
+<div id="error" hidden role="alert"></div>
+<section class="workspace" aria-label="Impact explorer">
+<div class="toolbar"><div class="picker"><label for="dependency">Simulate loss of</label><select id="dependency" disabled><option>Loading graph…</option></select></div><div class="metric"><strong id="direct">—</strong><span>Direct</span></div><div class="metric"><strong id="transitive">—</strong><span>Transitive only</span></div></div>
+<div class="split"><div class="diagram-section"><div class="diagram-head"><h2>Impact map</h2><span id="map-size"></span></div><div class="graph-scroll" id="map" tabindex="0" aria-label="Impact map. Matching paths and sources follow below."></div><div class="map-foot"><span class="swatch focus"></span>Selected dependency<span class="swatch impacted"></span>Dependent component</div></div>
+<aside class="inspector"><p class="kicker">PATH INSPECTOR</p><h2 id="path-title">Evidence</h2><p id="path-desc"></p><div id="evidence"></div></aside></div>
+</section>
+<section class="paths"><div class="section-heading"><h2>Workload outcomes</h2><span>Default configuration</span></div><p class="scope">Reachability follows the published routing policy. A permitted fallback still depends on the model being available at runtime.</p><div class="outcomes" id="outcomes"></div></section>
+<section class="paths"><div class="section-heading"><h2>Dependency paths</h2><span id="path-count"></span></div><div id="paths" aria-live="polite"></div></section>
+<details id="queries"><summary>Inspect the Cypher executed by Relate</summary><p>Queries from the latest selection. Parameter values are shown separately.</p><div id="query-list"></div></details>
+<footer><span>Dependency Atlas</span><a href="https://relatedb.ai/" target="_blank" rel="noreferrer">Powered by Relate ↗</a></footer>
+</main><script type="module" src="./app.js"></script>
+</body></html>

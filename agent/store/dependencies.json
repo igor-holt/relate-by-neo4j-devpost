@@ -1,0 +1,140 @@
+{
+  "title": "Hybrid Thermo Router",
+  "revision": "d833e952c110ce92c0145bb14a4d03b539cd51cf",
+  "scope": "Static policy reachability for valid example requests and the default model configuration. Alternative routes are permitted by policy, not guaranteed runtime availability. No telemetry or model calls.",
+  "nodes": [
+    {
+      "id": "gemini-nano",
+      "name": "Gemini Nano",
+      "kind": "model"
+    },
+    {
+      "id": "gemini-flash-lite",
+      "name": "Gemini 3.5 Flash Lite",
+      "kind": "model"
+    },
+    {
+      "id": "local-only",
+      "name": "On-device only",
+      "kind": "policy"
+    },
+    {
+      "id": "prefer-local",
+      "name": "Prefer on-device",
+      "kind": "policy"
+    },
+    {
+      "id": "cloud-only",
+      "name": "Cloud only",
+      "kind": "policy"
+    },
+    {
+      "id": "block",
+      "name": "Block before inference",
+      "kind": "policy"
+    },
+    {
+      "id": "private-short",
+      "name": "Private short text",
+      "kind": "workload"
+    },
+    {
+      "id": "battery-short",
+      "name": "On-battery short text",
+      "kind": "workload"
+    },
+    {
+      "id": "offline-short",
+      "name": "Offline short text",
+      "kind": "workload"
+    },
+    {
+      "id": "public-short",
+      "name": "Public short text",
+      "kind": "workload"
+    },
+    {
+      "id": "public-long",
+      "name": "Public long text",
+      "kind": "workload"
+    },
+    {
+      "id": "public-image",
+      "name": "Public image prompt",
+      "kind": "workload"
+    },
+    {
+      "id": "restricted-image",
+      "name": "Private image prompt",
+      "kind": "workload"
+    }
+  ],
+  "edges": [
+    {
+      "from": "private-short",
+      "to": "local-only",
+      "source": "https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/blob/d833e952c110ce92c0145bb14a4d03b539cd51cf/src/router.ts#L5-L11",
+      "note": "Privacy restricts a valid short text prompt to on-device inference."
+    },
+    {
+      "from": "battery-short",
+      "to": "local-only",
+      "source": "https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/blob/d833e952c110ce92c0145bb14a4d03b539cd51cf/src/router.ts#L5-L11",
+      "note": "Battery policy restricts a valid short text prompt to on-device inference."
+    },
+    {
+      "from": "offline-short",
+      "to": "local-only",
+      "source": "https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/blob/d833e952c110ce92c0145bb14a4d03b539cd51cf/src/router.ts#L5-L11",
+      "note": "Offline policy requires local inference for short text. Nano must already be prepared."
+    },
+    {
+      "from": "public-short",
+      "to": "prefer-local",
+      "source": "https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/blob/d833e952c110ce92c0145bb14a4d03b539cd51cf/src/router.ts#L5-L11",
+      "note": "Online public short text on external power can use the preferred device route with cloud fallback."
+    },
+    {
+      "from": "public-long",
+      "to": "cloud-only",
+      "source": "https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/blob/d833e952c110ce92c0145bb14a4d03b539cd51cf/src/router.ts#L5-L11",
+      "note": "Online public text of 1,201–24,000 characters on external power routes to cloud."
+    },
+    {
+      "from": "public-image",
+      "to": "cloud-only",
+      "source": "https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/blob/d833e952c110ce92c0145bb14a4d03b539cd51cf/src/router.ts#L5-L11",
+      "note": "An online public image prompt on external power selects cloud inference."
+    },
+    {
+      "from": "restricted-image",
+      "to": "block",
+      "source": "https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/blob/d833e952c110ce92c0145bb14a4d03b539cd51cf/tests/router.test.ts#L12-L18",
+      "note": "A private image prompt is blocked before model dispatch."
+    },
+    {
+      "from": "local-only",
+      "to": "gemini-nano",
+      "source": "https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/blob/d833e952c110ce92c0145bb14a4d03b539cd51cf/README.md#L38-L43",
+      "note": "The local-only mode requires a prepared on-device Gemini Nano model."
+    },
+    {
+      "from": "prefer-local",
+      "to": "gemini-nano",
+      "source": "https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/blob/d833e952c110ce92c0145bb14a4d03b539cd51cf/README.md#L38-L43",
+      "note": "Nano is the preferred model for short public prompts."
+    },
+    {
+      "from": "prefer-local",
+      "to": "gemini-flash-lite",
+      "source": "https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/blob/d833e952c110ce92c0145bb14a4d03b539cd51cf/src/firebase-adapter.ts#L26-L37",
+      "note": "Preferred-device mode also configures a cloud fallback. The graph uses the default cloud model."
+    },
+    {
+      "from": "cloud-only",
+      "to": "gemini-flash-lite",
+      "source": "https://github.com/Genesis-Conductor-Engine/hybrid-thermo-router/blob/d833e952c110ce92c0145bb14a4d03b539cd51cf/src/firebase-adapter.ts#L26-L37",
+      "note": "Cloud-only mode uses the default cloud model unless VITE_CLOUD_MODEL overrides it."
+    }
+  ]
+}
