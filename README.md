@@ -6,10 +6,10 @@
 
 ## A one-minute review
 
-1. Select **Gemini Nano**. Private short text, offline short text and on-battery short text each lose their only route. A release that removes Nano needs a replacement on-device model to preserve those capabilities under the current policy.
+1. [Simulate losing Gemini Nano](https://dependency-atlas.genesisconductor.io/?model=gemini-nano). Private short text, offline short text and on-battery short text each lose their only route. A release that removes Nano needs a replacement on-device model to preserve those capabilities under the current policy.
 2. Inspect **Public short text**. Its preferred on-device route also permits a cloud model. Follow the evidence for each edge to the pinned router source.
 3. Check **Private image prompt**. The router blocks it before inference even with both models available. Counting it as a new outage would inflate the impact.
-4. Switch to the cloud model and compare. Expand the Cypher panel to inspect the traversal and its parameter.
+4. [Simulate losing the cloud model](https://dependency-atlas.genesisconductor.io/?model=gemini-flash-lite). Public images and long public text now lose their routes. Private short text still has its on-device route. Expand the Cypher panel to inspect the traversal and its parameter.
 
 These conclusions concern seven representative workload classes under the router's default configuration. They describe what the policy permits. Actual device readiness, cloud availability and request volumes require runtime observations.
 
