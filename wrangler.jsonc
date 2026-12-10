@@ -1,0 +1,6 @@
+{
+  "name": "dependency-atlas-relate",
+  "compatibility_date": "2026-12-07",
+  "assets": {"directory": "./docs"},
+  "routes": [{"pattern": "dependency-atlas.genesisconductor.io", "custom_domain": true}]
+}

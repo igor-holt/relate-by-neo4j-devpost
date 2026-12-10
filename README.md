@@ -2,7 +2,7 @@
 
 **Can we retire the on-device model without breaking private requests?** Dependency Atlas answers that question for engineers maintaining a hybrid AI router. Pick a model, trace the workloads that depend on it, and inspect the exact policy lines that allow or forbid fallback.
 
-[Open the interactive demo](https://igor-holt.github.io/relate-by-neo4j-devpost/)
+[Open the interactive demo](https://dependency-atlas.genesisconductor.io/)
 
 ## A one-minute review
 
